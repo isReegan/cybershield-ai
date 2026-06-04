@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield AI</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h2>CyberShield AI</h2>
+
+<p>Secure Your Digital Life</p>
+
+</div>
+
+<ul>
+
+<li onclick="showAnalyzer()">
+<i class="fa fa-chart-line"></i>
+Analyzer
+</li>
+
+<li onclick="generatePassword()">
+<i class="fa fa-key"></i>
+Password Generator
+</li>
+
+<li onclick="checkLeak()">
+<i class="fa fa-shield"></i>
+Data Leak Checker
+</li>
+
+<li onclick="showTips()">
+<i class="fa fa-lightbulb"></i>
+Cyber Tips
+</li>
+
+<li onclick="downloadReport()">
+<i class="fa fa-file-pdf"></i>
+Export Report
+</li>
+
+<li onclick="toggleTheme()">
+<i class="fa fa-moon"></i>
+Theme Toggle
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+<div class="header">
+
+<h1>CyberShield AI Dashboard</h1>
+
+<p>
+Advanced Password & Cybersecurity Analyzer
+</p>
+
+</div>
+
+<div id="contentSection">
+
+<!-- TOP GRID -->
+
+<div class="top-grid">
+
+<!-- PASSWORD CARD -->
+
+<div class="card">
+
+<h2>Enter Password</h2>
+
+<div class="input-group">
+
+<div class="password-wrapper">
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Enter Password">
+
+<span
+class="toggle-password"
+onclick="togglePassword()">
+
+<i
+id="eyeIcon"
+class="fa fa-eye">
+</i>
+
+</span>
+
+</div>
+
+</div>
+
+<div class="checklist">
+
+<span id="upperCheck">
+❌ Uppercase
+</span>
+
+<span id="lowerCheck">
+❌ Lowercase
+</span>
+
+<span id="numberCheck">
+❌ Numbers
+</span>
+
+<span id="symbolCheck">
+❌ Symbols
+</span>
+
+</div>
+
+</div>
+
+<!-- SCORE -->
+
+<div class="card score-card">
+
+<h2>Security Score</h2>
+
+<div class="progress-ring">
+
+<svg width="180" height="180">
+
+<circle
+cx="90"
+cy="90"
+r="70"
+class="bg-circle">
+</circle>
+
+<circle
+cx="90"
+cy="90"
+r="70"
+class="progress-circle"
+id="progressCircle">
+</circle>
+
+</svg>
+
+<div
+class="score-number"
+id="scoreText">
+
+0
+
+</div>
+
+</div>
+
+<h3 id="strengthText">
+Waiting...
+</h3>
+
+</div>
+
+</div>
+
+<!-- MIDDLE -->
+
+<div class="middle-grid">
+
+<div class="card">
+
+<h2>Estimated Crack Time</h2>
+
+<h1 id="crackTime">
+---
+</h1>
+
+</div>
+
+<div class="card">
+
+<h2>Entropy</h2>
+
+<h1 id="entropyText">
+---
+</h1>
+
+</div>
+
+<div class="card feedback-card">
+
+<h2>Password Feedback</h2>
+
+<ul id="feedbackList">
+
+<li>
+Waiting for analysis...
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- BOTTOM -->
+
+<div class="bottom-grid">
+
+<div class="card">
+
+<h2>Hacker Simulation Terminal</h2>
+
+<div class="terminal"
+id="terminal">
+
+> Waiting for analysis...
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Password Strength Meter</h2>
+
+<div class="meter">
+
+<div id="meterFill"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHAT BUTTON -->
+
+<div class="chat-toggle"
+onclick="toggleChatbot()">
+
+<i class="fa fa-comment-dots"></i>
+
+</div>
+
+<!-- CHATBOT -->
+
+<div class="chatbot-popup"
+id="chatbotPopup">
+
+<div class="chat-header">
+
+<div class="chat-header-left">
+
+<div class="bot-avatar">
+🤖
+</div>
+
+<div>
+
+<h3>Cyber AI</h3>
+
+<p>Online</p>
+
+</div>
+
+</div>
+
+<span
+class="close-btn"
+onclick="toggleChatbot()">
+
+✖
+
+</span>
+
+</div>
+
+<div class="chat-body"
+id="chatArea">
+
+<div class="bot-message">
+
+Hello 👋<br>
+Ask me anything about cybersecurity.
+
+</div>
+
+</div>
+
+<div class="chat-input-area">
+
+<input
+type="text"
+id="chatInput"
+placeholder="Type your message...">
+
+<button id="sendBtn">
+
+<i class="fa fa-paper-plane"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
